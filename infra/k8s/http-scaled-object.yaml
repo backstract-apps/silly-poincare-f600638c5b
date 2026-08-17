@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: silly-poincare-f600638c5b-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-fde4a0-coll-ba6db09a92eb43a782e589261ddc91a4/ # e.g. /infallible-naveen-... silly-poincare-f600638c5b/
+  scaleTargetRef:
+    name: silly-poincare-f600638c5b-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: silly-poincare-f600638c5b-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
